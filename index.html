@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dyslexia Screener for Parents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #FBF7F0;
+  --warm-white: #FFFCF8;
+  --sand: #F0E8D8;
+  --sand-dark: #DDD0BB;
+  --text: #2C1810;
+  --text-mid: #5C4033;
+  --text-light: #8B6E5E;
+  --teal: #1A6B6B;
+  --teal-light: #E8F4F4;
+  --teal-mid: #2E9090;
+  --teal-dark: #0F4040;
+  --amber: #C4640A;
+  --amber-light: #FEF3E2;
+  --amber-mid: #E8862A;
+  --coral: #C43E2A;
+  --coral-light: #FDEEEB;
+  --green: #2A6B3A;
+  --green-light: #EBF5ED;
+  --green-mid: #3D9950;
+  --border: rgba(44,24,16,0.12);
+  --border-md: rgba(44,24,16,0.2);
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --shadow: 0 4px 32px rgba(44,24,16,0.10);
+  --shadow-sm: 0 2px 12px rgba(44,24,16,0.08);
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+}
+
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ─── Header ─── */
+.header {
+  text-align: center;
+  padding: 2.5rem 2rem 2rem;
+  background: var(--teal-dark);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 150px; height: 150px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 50%;
+}
+
+.header-icon {
+  width: 56px; height: 56px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+  font-size: 28px;
+}
+
+.header h1 {
+  font-family: 'Lora', serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 8px;
+  line-height: 1.3;
+  position: relative;
+}
+
+.header p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.6;
+  max-width: 440px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ─── Main card ─── */
+.main {
+  background: var(--warm-white);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+/* ─── Progress ─── */
+.progress-wrap {
+  margin-bottom: 1.75rem;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.progress-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.progress-count {
+  font-size: 12px;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.progress-track {
+  height: 6px;
+  background: var(--sand);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal-mid), var(--teal));
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* ─── Age selector ─── */
+.age-screen {
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+.age-screen h2 {
+  font-family: 'Lora', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.age-screen p {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.age-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.age-card {
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--warm-white);
+  text-align: center;
+}
+
+.age-card:hover { border-color: var(--teal-mid); background: var(--teal-light); }
+.age-card.selected { border-color: var(--teal); background: var(--teal-light); }
+
+.age-emoji { font-size: 28px; margin-bottom: 8px; display: block; }
+.age-range { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.age-note { font-size: 12px; color: var(--text-light); line-height: 1.4; }
+
+.notice-box {
+  background: var(--amber-light);
+  border: 1.5px solid rgba(196,100,10,0.25);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--amber);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.notice-box strong { font-weight: 600; }
+
+/* ─── Question screen ─── */
+.q-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  background: var(--teal-light);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+
+.q-text {
+  font-family: 'Lora', serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.q-subtext {
+  font-size: 13px;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.answer-grid {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 1.75rem;
+}
+
+.answer-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--warm-white);
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: 'DM Sans', sans-serif;
+  text-align: left;
+  width: 100%;
+}
+
+.answer-btn:hover { border-color: var(--teal-mid); background: var(--teal-light); transform: translateX(3px); }
+.answer-btn.selected { border-color: var(--teal); background: var(--teal-light); }
+
+.answer-dot {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border-md);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+
+.answer-btn.selected .answer-dot {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+.answer-btn.selected .answer-dot::after {
+  content: '';
+  width: 8px; height: 8px;
+  background: white;
+  border-radius: 50%;
+  display: block;
+}
+
+.answer-text { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.4; }
+.answer-score { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+
+/* ─── Navigation ─── */
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border-radius: var(--radius);
+  border: 2px solid var(--border-md);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn:hover { background: var(--sand); border-color: var(--sand-dark); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+}
+
+.btn-primary:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+.btn-primary:disabled { background: var(--sand-dark); border-color: var(--sand-dark); }
+
+/* ─── Results ─── */
+.result-hero {
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.result-hero.low { background: var(--green-light); border: 2px solid rgba(61,153,80,0.3); }
+.result-hero.some { background: var(--amber-light); border: 2px solid rgba(232,134,42,0.3); }
+.result-hero.likely { background: var(--coral-light); border: 2px solid rgba(196,62,42,0.3); }
+
+.result-emoji { font-size: 48px; margin-bottom: 12px; display: block; }
+.result-band { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+.result-hero.low .result-band { color: var(--green); }
+.result-hero.some .result-band { color: var(--amber); }
+.result-hero.likely .result-band { color: var(--coral); }
+
+.result-title {
+  font-family: 'Lora', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.result-desc { font-size: 14px; line-height: 1.7; color: var(--text-mid); }
+
+.score-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  margin: 12px 0;
+}
+
+.score-big { font-size: 48px; font-weight: 700; line-height: 1; }
+.result-hero.low .score-big { color: var(--green); }
+.result-hero.some .score-big { color: var(--amber); }
+.result-hero.likely .score-big { color: var(--coral); }
+.score-max { font-size: 18px; color: var(--text-light); font-weight: 500; }
+
+.domain-card {
+  background: var(--warm-white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.domain-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.domain-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.domain-row:last-child { margin-bottom: 0; }
+.domain-name { font-size: 13px; color: var(--text-mid); width: 140px; flex-shrink: 0; }
+.domain-track { flex: 1; height: 8px; background: var(--sand); border-radius: 4px; overflow: hidden; }
+.domain-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+.domain-pct { font-size: 12px; font-weight: 600; color: var(--text-light); width: 36px; text-align: right; }
+
+.next-steps {
+  background: var(--warm-white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.next-steps-title {
+  font-family: 'Lora', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.step-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.step-item:last-child { border-bottom: none; }
+
+.step-num {
+  width: 26px; height: 26px;
+  background: var(--teal-light);
+  color: var(--teal);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.step-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.step-desc { font-size: 13px; color: var(--text-mid); line-height: 1.55; }
+
+.disclaimer {
+  background: var(--sand);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-size: 12px;
+  color: var(--text-mid);
+  line-height: 1.7;
+  margin-top: 1rem;
+  border: 1px solid var(--sand-dark);
+}
+
+.disclaimer strong { font-weight: 600; color: var(--text); }
+
+.flagged-section {
+  background: var(--warm-white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.flagged-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.flag-item {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.5;
+}
+
+.flag-item:last-child { border-bottom: none; }
+.flag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); flex-shrink: 0; margin-top: 6px; }
+
+.key-card {
+  background: var(--warm-white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.key-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+
+.key-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+.key-row:last-child { margin-bottom: 0; }
+.key-swatch { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; margin-top: 3px; }
+.key-label { font-size: 13px; color: var(--text); line-height: 1.5; }
+.key-label strong { font-weight: 600; }
+.key-label span { color: var(--text-light); display: block; font-size: 12px; }
+
+.hidden { display: none; }
+.fade-in { animation: fadeIn 0.25s ease both; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+.print-row { display: flex; gap: 10px; margin-top: 1.25rem; flex-wrap: wrap; }
+
+@media (max-width: 480px) {
+  body { padding: 0 0 3rem; }
+  .header { border-radius: 0; }
+  .main { border-radius: 0; padding: 1.5rem 1.25rem; }
+  .age-grid { grid-template-columns: 1fr; }
+  .q-text { font-size: 17px; }
+}
+
+@media print {
+  body { background: white; padding: 0; }
+  .header { border-radius: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .btn, .print-row, .nav-row { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-icon">📖</div>
+    <h1>Could my child have dyslexia?</h1>
+    <p>A free screener to help parents identify possible signs. Takes about 5 minutes.</p>
+  </div>
+
+  <div class="main">
+
+    <!-- Progress bar (hidden on age screen) -->
+    <div class="progress-wrap hidden" id="progressWrap">
+      <div class="progress-meta">
+        <span class="progress-label" id="progressLabel">Question 1 of 20</span>
+        <span class="progress-count" id="progressCount">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+
+    <!-- ── SCREEN 0: Welcome & Age ── -->
+    <div id="screen-age" class="fade-in">
+      <div class="age-screen">
+        <h2>First, how old is your child?</h2>
+        <p>Questions are tailored by age group so the indicators are appropriate for your child's stage of development.</p>
+      </div>
+      <div class="age-grid">
+        <div class="age-card" onclick="selectAge('4-6')" id="age-4-6">
+          <span class="age-emoji">🌱</span>
+          <div class="age-range">4 – 6 years</div>
+          <div class="age-note">Pre-school & early primary</div>
+        </div>
+        <div class="age-card" onclick="selectAge('7-9')" id="age-7-9">
+          <span class="age-emoji">📚</span>
+          <div class="age-range">7 – 9 years</div>
+          <div class="age-note">Lower primary</div>
+        </div>
+        <div class="age-card" onclick="selectAge('10-12')" id="age-10-12">
+          <span class="age-emoji">✏️</span>
+          <div class="age-range">10 – 12 years</div>
+          <div class="age-note">Upper primary</div>
+        </div>
+        <div class="age-card" onclick="selectAge('13+')" id="age-13+">
+          <span class="age-emoji">🎒</span>
+          <div class="age-range">13+ years</div>
+          <div class="age-note">Secondary school</div>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        ⚠️ <strong>Please note:</strong> This screener is an awareness tool for parents only. It does not diagnose dyslexia. A formal diagnosis must be made by a qualified educational psychologist or specialist assessor. Results should be shared with your child's school.
+      </div>
+
+      <div class="nav-row" style="justify-content:flex-end">
+        <button class="btn btn-primary" id="startBtn" onclick="startQuestions()" disabled>Start screener →</button>
+      </div>
+    </div>
+
+    <!-- ── SCREEN 1–N: Questions ── -->
+    <div id="screen-question" class="hidden">
+      <div class="q-section-label" id="qSectionLabel">📖 Reading</div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-subtext" id="qSubtext"></div>
+      <div class="answer-grid" id="answerGrid"></div>
+      <div class="nav-row">
+        <button class="btn" id="prevBtn" onclick="prevQ()">← Back</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQ()" disabled>Next →</button>
+      </div>
+    </div>
+
+    <!-- ── SCREEN: Results ── -->
+    <div id="screen-result" class="hidden fade-in">
+      <div id="resultHero" class="result-hero"></div>
+
+      <div class="domain-card">
+        <div class="domain-card-title">📊 Area breakdown</div>
+        <div id="domainBars"></div>
+      </div>
+
+      <div class="flagged-section" id="flaggedSection">
+        <div class="flagged-title">🔍 Indicators noted</div>
+        <div id="flaggedList"></div>
+      </div>
+
+      <div class="next-steps">
+        <div class="next-steps-title">What to do next</div>
+        <div id="nextStepsList"></div>
+      </div>
+
+      <div class="key-card">
+        <div class="key-title">🗝 Score key</div>
+        <div class="key-row">
+          <div class="key-swatch" style="background:var(--green-mid)"></div>
+          <div class="key-label"><strong>Low concern (0–33%)</strong><span>Few or no significant indicators. Continue monitoring and support reading at home.</span></div>
+        </div>
+        <div class="key-row">
+          <div class="key-swatch" style="background:var(--amber-mid)"></div>
+          <div class="key-label"><strong>Some concern (34–66%)</strong><span>A number of indicators present. Speak with your child's teacher and request an in-school observation.</span></div>
+        </div>
+        <div class="key-row">
+          <div class="key-swatch" style="background:var(--coral)"></div>
+          <div class="key-label"><strong>Significant concern (67–100%)</strong><span>Multiple strong indicators. Request a referral to a specialist or educational psychologist for a formal assessment.</span></div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Important:</strong> This screener is an awareness tool for parents and does not constitute a diagnosis. Dyslexia can only be formally identified by a qualified educational psychologist or specialist assessor. Please share these results with your child's school as a starting point for conversation. Many people with dyslexia go on to thrive academically and professionally with the right support.
+      </div>
+
+      <div class="print-row">
+        <button class="btn" onclick="resetAll()">↩ Start again</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨 Print / save results</button>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /page -->
+
+<script>
+// ─── Question bank by age group ───────────────────────────────────────────────
+const questionBank = {
+  '4-6': [
+    // Phonological awareness
+    { section:'🔤 Sounds & words', text:'Does your child find it hard to recognise or make rhymes?', sub:'For example, noticing that "cat" rhymes with "bat", or completing "Jack and Jill went up the ___"', domain:'Phonological', weight:3 },
+    { section:'🔤 Sounds & words', text:'Does your child struggle to clap or count the syllables in words?', sub:'For example, "el-e-phant" has 3 parts. Many children this age can do this with practice.', domain:'Phonological', weight:2 },
+    { section:'🔤 Sounds & words', text:'Does your child have difficulty learning the sounds that letters make?', sub:'Knowing that the letter "s" makes a /s/ sound, etc.', domain:'Phonological', weight:3 },
+    { section:'🔤 Sounds & words', text:'Does your child find it hard to identify the first sound in a word?', sub:'For example, what sound does "dog" start with?', domain:'Phonological', weight:2 },
+    // Language & speech
+    { section:'💬 Language & speech', text:'Did your child start talking noticeably later than other children their age?', sub:'Late talkers or those with early speech delays have a higher likelihood of dyslexia.', domain:'Language', weight:3 },
+    { section:'💬 Language & speech', text:'Does your child find it hard to learn and remember new words?', sub:'For example, forgetting the names of common objects or people they know.', domain:'Language', weight:2 },
+    { section:'💬 Language & speech', text:'Does your child confuse similar-sounding words?', sub:'For example, saying "aminal" instead of "animal", or mixing up names of things.', domain:'Language', weight:2 },
+    // Early literacy
+    { section:'📖 Early reading', text:'Does your child show little interest in books, being read to, or stories?', sub:'Most children this age enjoy stories even if they cannot read yet.', domain:'Reading', weight:1 },
+    { section:'📖 Early reading', text:'Does your child find it very hard to learn the alphabet or letter names?', sub:'By age 5–6, most children begin to recognise letters.', domain:'Reading', weight:2 },
+    { section:'📖 Early reading', text:'Does your child struggle to understand that words are made up of separate sounds?', sub:'For example, that "cat" = /k/ + /a/ + /t/.', domain:'Reading', weight:3 },
+    // Memory & processing
+    { section:'🧠 Memory & processing', text:'Does your child find it hard to follow sequences of instructions?', sub:'For example, "put on your shoes, then get your bag, then wait at the door."', domain:'Memory', weight:2 },
+    { section:'🧠 Memory & processing', text:'Does your child have difficulty remembering nursery rhymes or songs they hear regularly?', sub:'', domain:'Memory', weight:2 },
+    { section:'🧠 Memory & processing', text:'Does your child confuse directions like left/right, or concepts like before/after?', sub:'', domain:'Memory', weight:2 },
+    // Family history
+    { section:'👨‍👩‍👧 Background', text:'Is there a family history of dyslexia, reading difficulties, or spelling problems?', sub:'Dyslexia has a strong genetic component — a parent or sibling with dyslexia significantly increases likelihood.', domain:'History', weight:3 },
+    { section:'👨‍👩‍👧 Background', text:'Has a nursery teacher or early years practitioner ever expressed concern about your child\'s language development?', sub:'', domain:'History', weight:2 },
+  ],
+  '7-9': [
+    // Reading
+    { section:'📖 Reading', text:'Does your child read significantly more slowly than their classmates?', sub:'Reading aloud with hesitation, sounding out every word, or losing their place frequently.', domain:'Reading', weight:3 },
+    { section:'📖 Reading', text:'Does your child regularly mix up or confuse similar-looking letters?', sub:'Such as b/d, p/q, or m/n when reading or writing.', domain:'Reading', weight:3 },
+    { section:'📖 Reading', text:'Does your child find it hard to "sound out" unfamiliar words they haven\'t seen before?', sub:'Using phonics to decode new words.', domain:'Reading', weight:3 },
+    { section:'📖 Reading', text:'Does your child lose their place, skip lines, or re-read the same line when reading?', sub:'', domain:'Reading', weight:2 },
+    { section:'📖 Reading', text:'Does your child avoid reading aloud or become anxious when asked to read in class?', sub:'', domain:'Reading', weight:2 },
+    // Spelling & writing
+    { section:'✏️ Spelling & writing', text:'Is your child\'s spelling very inconsistent — spelling the same word differently each time?', sub:'For example, "wos", "woz", "wus" for "was".', domain:'Writing', weight:3 },
+    { section:'✏️ Spelling & writing', text:'Does your child frequently leave out letters, reverse letters, or add letters that aren\'t there?', sub:'', domain:'Writing', weight:3 },
+    { section:'✏️ Spelling & writing', text:'Is there a big difference between what your child can say verbally and what they can write down?', sub:'Their spoken ideas seem much more advanced than their written work.', domain:'Writing', weight:3 },
+    { section:'✏️ Spelling & writing', text:'Does your child write very slowly or hold their pen in an unusual way?', sub:'', domain:'Writing', weight:1 },
+    // Phonological
+    { section:'🔤 Sounds & words', text:'Does your child find it hard to sound out or blend letter sounds together?', sub:'/c/ + /a/ + /t/ = "cat"', domain:'Phonological', weight:3 },
+    { section:'🔤 Sounds & words', text:'Does your child struggle with rhyming activities or identifying words that start with the same sound?', sub:'', domain:'Phonological', weight:2 },
+    // Memory
+    { section:'🧠 Memory & learning', text:'Does your child find it hard to remember times tables despite lots of practice?', sub:'', domain:'Memory', weight:2 },
+    { section:'🧠 Memory & learning', text:'Does your child frequently forget instructions or lose track of multi-step tasks?', sub:'', domain:'Memory', weight:2 },
+    { section:'🧠 Memory & learning', text:'Does your child take much longer than expected to complete reading or writing homework?', sub:'', domain:'Memory', weight:2 },
+    // Background
+    { section:'👨‍👩‍👧 Background', text:'Is there a family history of dyslexia or reading/spelling difficulties?', sub:'A parent or sibling with dyslexia significantly increases the likelihood.', domain:'History', weight:3 },
+    { section:'👨‍👩‍👧 Background', text:'Has your child\'s teacher raised concerns about their reading or writing progress?', sub:'', domain:'History', weight:2 },
+    { section:'👨‍👩‍👧 Background', text:'Does your child say things like "I\'m stupid", "I\'m the worst reader", or seem frustrated and upset about schoolwork?', sub:'Low self-esteem around literacy is common in children with unidentified dyslexia.', domain:'History', weight:2 },
+  ],
+  '10-12': [
+    // Reading
+    { section:'📖 Reading', text:'Does your child read slowly and with effort, even after years of schooling?', sub:'Reading should become more fluent and automatic by this age.', domain:'Reading', weight:3 },
+    { section:'📖 Reading', text:'Does your child avoid reading for pleasure or find excuses not to read?', sub:'', domain:'Reading', weight:2 },
+    { section:'📖 Reading', text:'Does your child lose their place or re-read the same lines when reading longer texts?', sub:'', domain:'Reading', weight:2 },
+    { section:'📖 Reading', text:'Does your child struggle to read unfamiliar or longer words, even after encountering them before?', sub:'', domain:'Reading', weight:3 },
+    // Spelling & writing
+    { section:'✏️ Spelling & writing', text:'Does your child\'s spelling remain very poor and inconsistent despite effort and practice?', sub:'Particularly common words that peers of the same age can spell reliably.', domain:'Writing', weight:3 },
+    { section:'✏️ Spelling & writing', text:'Is your child\'s written work much weaker than their spoken ability or verbal intelligence suggests?', sub:'', domain:'Writing', weight:3 },
+    { section:'✏️ Spelling & writing', text:'Does your child confuse words that sound similar when writing?', sub:'For example, writing "there" for "their", or "of" for "off".', domain:'Writing', weight:2 },
+    { section:'✏️ Spelling & writing', text:'Does your child take significantly longer than peers to complete written tasks?', sub:'', domain:'Writing', weight:2 },
+    // Organisation & memory
+    { section:'🧠 Organisation & memory', text:'Does your child struggle to organise their thoughts into a logical sequence when writing?', sub:'Ideas seem jumbled or hard to follow on paper, even when they can explain them clearly verbally.', domain:'Memory', weight:2 },
+    { section:'🧠 Organisation & memory', text:'Does your child frequently lose track of multi-step instructions or forget what they were asked to do?', sub:'', domain:'Memory', weight:2 },
+    { section:'🧠 Organisation & memory', text:'Does your child find it hard to take notes and listen at the same time?', sub:'', domain:'Memory', weight:2 },
+    // Phonological
+    { section:'🔤 Word skills', text:'Does your child find it hard to spell words out loud, or confuse the order of letters when spelling?', sub:'', domain:'Phonological', weight:2 },
+    { section:'🔤 Word skills', text:'Does your child struggle with foreign language learning, particularly spelling and pronunciation?', sub:'', domain:'Phonological', weight:2 },
+    // Background
+    { section:'👨‍👩‍👧 Background', text:'Is there a family history of dyslexia or significant reading/spelling difficulties?', sub:'', domain:'History', weight:3 },
+    { section:'👨‍👩‍👧 Background', text:'Has your child\'s school ever raised concerns about their literacy, or suggested additional support?', sub:'', domain:'History', weight:2 },
+    { section:'👨‍👩‍👧 Background', text:'Does your child express low self-confidence about their school ability, particularly around reading and writing?', sub:'', domain:'History', weight:2 },
+  ],
+  '13+': [
+    // Reading
+    { section:'📖 Reading', text:'Does your child read slowly and avoid reading lengthy texts where possible?', sub:'At this age, slow reading significantly impacts access to the curriculum.', domain:'Reading', weight:3 },
+    { section:'📖 Reading', text:'Does your child frequently misread words, skip words, or lose their place in text?', sub:'', domain:'Reading', weight:2 },
+    { section:'📖 Reading', text:'Does your child find it hard to skim or scan text for key information?', sub:'', domain:'Reading', weight:2 },
+    { section:'📖 Reading', text:'Does your child avoid reading for pleasure, or say they find reading exhausting?', sub:'', domain:'Reading', weight:2 },
+    // Writing & spelling
+    { section:'✏️ Writing & spelling', text:'Does your child\'s spelling remain very inconsistent despite years of schooling?', sub:'', domain:'Writing', weight:3 },
+    { section:'✏️ Writing & spelling', text:'Is your child\'s written work significantly weaker than their ability to discuss or explain things verbally?', sub:'', domain:'Writing', weight:3 },
+    { section:'✏️ Writing & spelling', text:'Does your child struggle to structure and organise written essays or longer pieces of work?', sub:'', domain:'Writing', weight:2 },
+    { section:'✏️ Writing & spelling', text:'Does your child rely heavily on spell-check or avoid writing by hand?', sub:'', domain:'Writing', weight:2 },
+    // Memory & processing
+    { section:'🧠 Memory & processing', text:'Does your child find it hard to take notes at speed in lessons?', sub:'', domain:'Memory', weight:2 },
+    { section:'🧠 Memory & processing', text:'Does your child struggle with working memory tasks — holding information in mind while doing something else?', sub:'For example, listening to instructions while writing them down.', domain:'Memory', weight:2 },
+    { section:'🧠 Memory & processing', text:'Does your child take significantly longer than peers to complete assignments and exams?', sub:'', domain:'Memory', weight:2 },
+    // Word-level skills
+    { section:'🔤 Word-level skills', text:'Does your child confuse similar-sounding words or have difficulty with precise word retrieval?', sub:'Searching for the right word, or using a vague word like "thing" or "stuff" instead.', domain:'Phonological', weight:2 },
+    { section:'🔤 Word-level skills', text:'Does your child struggle with foreign language learning, particularly the written components?', sub:'', domain:'Phonological', weight:2 },
+    { section:'🔤 Word-level skills', text:'Did your child find learning to read significantly harder than peers in primary school?', sub:'', domain:'Phonological', weight:3 },
+    // Background
+    { section:'👨‍👩‍👧 Background', text:'Is there a family history of dyslexia or significant reading or spelling difficulties?', sub:'', domain:'History', weight:3 },
+    { section:'👨‍👩‍👧 Background', text:'Has your child ever been referred for extra reading support, a reading intervention, or assessment?', sub:'', domain:'History', weight:2 },
+    { section:'👨‍👩‍👧 Background', text:'Does your child express frustration, low confidence, or anxiety around schoolwork — particularly reading, writing, or exams?', sub:'Unidentified dyslexia frequently leads to emotional difficulties in secondary-age students.', domain:'History', weight:2 },
+  ]
+};
+
+const answers = [
+  { label: 'Never / not at all', score: 0 },
+  { label: 'Rarely — only occasionally', score: 1 },
+  { label: 'Sometimes — more than most children their age', score: 2 },
+  { label: 'Often — this is a regular pattern', score: 3 },
+];
+
+const domainColours = {
+  'Phonological': '#2E9090',
+  'Language':     '#C4640A',
+  'Reading':      '#C43E2A',
+  'Writing':      '#7B4DB5',
+  'Memory':       '#2A6B3A',
+  'History':      '#5A7A9E',
+};
+
+let selectedAge = null;
+let questions = [];
+let responses = []; // array of answer score per question index
+let currentQ = 0;
+
+function selectAge(ag) {
+  selectedAge = ag;
+  document.querySelectorAll('.age-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('age-' + ag).classList.add('selected');
+  document.getElementById('startBtn').disabled = false;
+}
+
+function startQuestions() {
+  if (!selectedAge) return;
+  questions = questionBank[selectedAge];
+  responses = new Array(questions.length).fill(null);
+  currentQ = 0;
+
+  document.getElementById('screen-age').classList.add('hidden');
+  document.getElementById('screen-question').classList.remove('hidden');
+  document.getElementById('screen-question').classList.add('fade-in');
+  document.getElementById('progressWrap').classList.remove('hidden');
+
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('qSectionLabel').textContent = q.section;
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('qSubtext').textContent = q.sub || '';
+  document.getElementById('qSubtext').style.display = q.sub ? 'block' : 'none';
+
+  const grid = document.getElementById('answerGrid');
+  grid.innerHTML = '';
+  answers.forEach((a, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn' + (responses[currentQ] === i ? ' selected' : '');
+    btn.innerHTML = `<div class="answer-dot"></div><div class="answer-text">${a.label}</div>`;
+    btn.onclick = () => selectAnswer(i);
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('prevBtn').disabled = currentQ === 0;
+  document.getElementById('nextBtn').disabled = responses[currentQ] === null;
+  document.getElementById('nextBtn').textContent = currentQ === questions.length - 1 ? 'See results →' : 'Next →';
+
+  const pct = Math.round(((currentQ + 1) / questions.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `Question ${currentQ + 1} of ${questions.length}`;
+  document.getElementById('progressCount').textContent = pct + '%';
+}
+
+function selectAnswer(idx) {
+  responses[currentQ] = idx;
+  document.querySelectorAll('.answer-btn').forEach((b, i) => {
+    b.classList.toggle('selected', i === idx);
+  });
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function nextQ() {
+  if (responses[currentQ] === null) return;
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+    document.getElementById('screen-question').classList.remove('fade-in');
+    void document.getElementById('screen-question').offsetWidth;
+    document.getElementById('screen-question').classList.add('fade-in');
+  } else {
+    showResults();
+  }
+}
+
+function prevQ() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById('screen-question').classList.add('hidden');
+  document.getElementById('progressWrap').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+  document.getElementById('screen-result').classList.add('fade-in');
+
+  // Calculate scores
+  let totalWeighted = 0, maxWeighted = 0;
+  const domainData = {};
+
+  questions.forEach((q, i) => {
+    const ansScore = responses[i] !== null ? answers[responses[i]].score : 0;
+    const w = q.weight;
+    const weighted = ansScore * w;
+    totalWeighted += weighted;
+    maxWeighted += 3 * w; // max per question = 3 (Often) * weight
+
+    if (!domainData[q.domain]) domainData[q.domain] = { score: 0, max: 0, flags: [] };
+    domainData[q.domain].score += weighted;
+    domainData[q.domain].max += 3 * w;
+    if (ansScore >= 2) domainData[q.domain].flags.push(q.text);
+  });
+
+  const pct = maxWeighted > 0 ? Math.round((totalWeighted / maxWeighted) * 100) : 0;
+
+  // Result band
+  let band, bandClass, emoji, title, desc;
+  if (pct < 34) {
+    band = 'Low concern'; bandClass = 'low'; emoji = '💚';
+    title = 'Few significant indicators of dyslexia';
+    desc = 'Based on your responses, relatively few indicators associated with dyslexia were noted for your child\'s age group. This does not rule out dyslexia, but suggests it is less likely at this stage. Continue to support reading at home and monitor progress.';
+  } else if (pct < 67) {
+    band = 'Some concern'; bandClass = 'some'; emoji = '🟡';
+    title = 'A number of dyslexia indicators are present';
+    desc = 'Your responses suggest a meaningful number of indicators associated with dyslexia. This does not mean your child has dyslexia, but it is worth discussing your observations with their teacher and asking for a school-based assessment or referral.';
+  } else {
+    band = 'Significant concern'; bandClass = 'likely'; emoji = '🔴';
+    title = 'Multiple strong indicators of dyslexia noted';
+    desc = 'Your responses indicate a significant number of indicators strongly associated with dyslexia. We recommend requesting a referral to a specialist educational assessor or educational psychologist as soon as possible. Many children with dyslexia go on to thrive with the right support.';
+  }
+
+  const hero = document.getElementById('resultHero');
+  hero.className = 'result-hero ' + bandClass;
+  hero.innerHTML = `
+    <span class="result-emoji">${emoji}</span>
+    <div class="result-band">${band}</div>
+    <div class="score-display">
+      <span class="score-big">${pct}</span>
+      <span class="score-max">/ 100</span>
+    </div>
+    <div class="result-title">${title}</div>
+    <div class="result-desc">${desc}</div>`;
+
+  // Domain bars
+  const bars = document.getElementById('domainBars');
+  bars.innerHTML = '';
+  Object.entries(domainData).forEach(([name, {score, max}]) => {
+    const p = max > 0 ? Math.round((score / max) * 100) : 0;
+    const col = domainColours[name] || '#5A7A9E';
+    bars.innerHTML += `
+      <div class="domain-row">
+        <div class="domain-name">${name}</div>
+        <div class="domain-track"><div class="domain-fill" style="width:${p}%;background:${col}"></div></div>
+        <div class="domain-pct">${p}%</div>
+      </div>`;
+  });
+
+  // Flagged indicators
+  const fl = document.getElementById('flaggedList');
+  fl.innerHTML = '';
+  let hasFlags = false;
+  Object.entries(domainData).forEach(([domain, {flags}]) => {
+    flags.forEach(f => {
+      hasFlags = true;
+      fl.innerHTML += `<div class="flag-item"><div class="flag-dot"></div><div>${f}</div></div>`;
+    });
+  });
+  if (!hasFlags) fl.innerHTML = '<div style="font-size:13px;color:var(--text-light);padding:6px 0">No responses scored as "often" or "sometimes".</div>';
+  document.getElementById('flaggedSection').style.display = hasFlags ? 'block' : 'none';
+
+  // Next steps
+  const steps = [];
+  if (pct >= 67) {
+    steps.push({ t:'Request a specialist assessment', d:'Contact your child\'s school and ask for a referral to an educational psychologist or specialist dyslexia assessor. You can also access private assessment if your school cannot arrange one quickly.' });
+    steps.push({ t:'Talk to your child\'s teacher today', d:'Share these results with the class teacher and SENCO (Special Educational Needs Coordinator). Ask what support is currently in place and what can be added.' });
+    steps.push({ t:'Contact a dyslexia support organisation', d:'Organisations like the British Dyslexia Association (bda.org.uk) or the International Dyslexia Association (dyslexiaida.org) offer guidance for parents on next steps.' });
+    steps.push({ t:'Support your child at home', d:'Use audiobooks, text-to-speech tools, and oral discussion of texts. Praise effort not outcome. Remind your child that dyslexia is not related to intelligence.' });
+  } else if (pct >= 34) {
+    steps.push({ t:'Speak with your child\'s teacher', d:'Share your concerns and ask whether they have noticed similar patterns. Request that the school monitors your child specifically over the next half-term.' });
+    steps.push({ t:'Ask for an in-school reading assessment', d:'Most schools can carry out a screening or reading assessment. This is a good first step before seeking an external referral.' });
+    steps.push({ t:'Support reading at home', d:'Read with your child regularly. Phonics-based reading games, rhyming activities, and audiobooks alongside text can all be helpful.' });
+    steps.push({ t:'Review again in 6–8 weeks', d:'If concerns persist after a period of support and monitoring, consider requesting a more formal assessment.' });
+  } else {
+    steps.push({ t:'Continue supporting reading at home', d:'Read together regularly, encourage enjoyment of stories, and use audiobooks to build vocabulary and comprehension alongside fluency.' });
+    steps.push({ t:'Monitor and review', d:'If new concerns emerge, or if your child\'s teacher raises worries, you can revisit this screener or ask for a school-based assessment at any time.' });
+    steps.push({ t:'Stay informed', d:'Dyslexia can sometimes become more apparent as reading demands increase. If you have ongoing concerns, don\'t hesitate to speak with the school.' });
+  }
+
+  const sl = document.getElementById('nextStepsList');
+  sl.innerHTML = steps.map((s, i) => `
+    <div class="step-item">
+      <div class="step-num">${i + 1}</div>
+      <div><div class="step-title">${s.t}</div><div class="step-desc">${s.d}</div></div>
+    </div>`).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetAll() {
+  selectedAge = null;
+  questions = [];
+  responses = [];
+  currentQ = 0;
+  document.querySelectorAll('.age-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('startBtn').disabled = true;
+  document.getElementById('screen-result').classList.add('hidden');
+  document.getElementById('screen-question').classList.add('hidden');
+  document.getElementById('progressWrap').classList.add('hidden');
+  document.getElementById('screen-age').classList.remove('hidden');
+  document.getElementById('screen-age').classList.add('fade-in');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
